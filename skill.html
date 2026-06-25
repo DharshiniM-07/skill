@@ -1,0 +1,262 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Match AI</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+min-height:100vh;
+}
+
+header{
+background:rgba(0,0,0,0.2);
+padding:20px;
+text-align:center;
+color:white;
+}
+
+header h1{
+font-size:38px;
+}
+
+.hero{
+text-align:center;
+color:white;
+padding:40px 20px;
+}
+
+.hero h2{
+font-size:30px;
+margin-bottom:10px;
+}
+
+.container{
+max-width:700px;
+margin:20px auto;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+label{
+font-weight:bold;
+display:block;
+margin-top:15px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:5px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:20px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:8px;
+font-size:18px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+#result{
+margin-top:20px;
+padding:20px;
+background:#f1f5f9;
+border-radius:10px;
+display:none;
+}
+
+footer{
+text-align:center;
+padding:20px;
+color:white;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Skill Match AI</h1>
+<p>Career Guidance & Course Recommendation System</p>
+</header>
+
+<section class="hero">
+<h2>Find Your Perfect Career Path</h2>
+<p>Match your Department, Subject and Skills with the right career.</p>
+</section>
+
+<div class="container">
+
+<label>Student Name</label>
+<input type="text" id="name" placeholder="Enter your name">
+
+<label>Department</label>
+<select id="department">
+<option value="">Select Department</option>
+<option>CSE</option>
+<option>AI & DS</option>
+<option>IT</option>
+<option>ECE</option>
+<option>EEE</option>
+<option>Mechanical</option>
+<option>Civil</option>
+</select>
+
+<label>Subject</label>
+<select id="subject">
+<option value="">Select Subject</option>
+<option>Python</option>
+<option>Java</option>
+<option>Machine Learning</option>
+<option>Deep Learning</option>
+<option>Data Science</option>
+<option>Computer Networks</option>
+<option>Cyber Security</option>
+<option>Cloud Computing</option>
+<option>Embedded Systems</option>
+<option>VLSI</option>
+<option>CAD</option>
+<option>Automation</option>
+<option>Structural Design</option>
+</select>
+
+<label>Primary Skill</label>
+<select id="skill">
+<option value="">Select Skill</option>
+<option>Programming</option>
+<option>Problem Solving</option>
+<option>Communication</option>
+<option>Leadership</option>
+<option>Data Analysis</option>
+<option>Creativity</option>
+</select>
+
+<button onclick="matchCareer()">Find Career</button>
+
+<div id="result"></div>
+
+</div>
+
+<footer>
+<p>© 2026 Skill Match AI Project</p>
+</footer>
+
+<script>
+function matchCareer(){
+
+let name=document.getElementById("name").value;
+let dept=document.getElementById("department").value;
+let subject=document.getElementById("subject").value;
+let skill=document.getElementById("skill").value;
+
+let career="";
+let courses="";
+let salary="";
+
+if(subject=="Machine Learning" || subject=="Deep Learning"){
+career="AI Engineer";
+courses="Python, Machine Learning, Deep Learning, TensorFlow";
+salary="₹6 - ₹15 LPA";
+}
+else if(subject=="Data Science"){
+career="Data Scientist";
+courses="Python, Statistics, Power BI, Data Analytics";
+salary="₹6 - ₹18 LPA";
+}
+else if(subject=="Python"){
+career="Software Developer";
+courses="Python Full Stack, Django, SQL";
+salary="₹4 - ₹12 LPA";
+}
+else if(subject=="Java"){
+career="Full Stack Developer";
+courses="Java, Spring Boot, React";
+salary="₹4 - ₹12 LPA";
+}
+else if(subject=="Cyber Security"){
+career="Cyber Security Analyst";
+courses="Ethical Hacking, Network Security";
+salary="₹5 - ₹14 LPA";
+}
+else if(subject=="Cloud Computing"){
+career="Cloud Engineer";
+courses="AWS, Azure, DevOps";
+salary="₹6 - ₹16 LPA";
+}
+else if(subject=="Computer Networks"){
+career="Network Engineer";
+courses="CCNA, Networking";
+salary="₹4 - ₹10 LPA";
+}
+else if(subject=="Embedded Systems"){
+career="Embedded Engineer";
+courses="Embedded C, IoT";
+salary="₹4 - ₹12 LPA";
+}
+else if(subject=="VLSI"){
+career="VLSI Engineer";
+courses="VLSI Design, Verilog";
+salary="₹5 - ₹15 LPA";
+}
+else if(subject=="CAD"){
+career="Design Engineer";
+courses="AutoCAD, SolidWorks";
+salary="₹4 - ₹10 LPA";
+}
+else if(subject=="Automation"){
+career="Robotics Engineer";
+courses="PLC, Automation";
+salary="₹5 - ₹12 LPA";
+}
+else if(subject=="Structural Design"){
+career="Civil Engineer";
+courses="STAAD Pro, AutoCAD Civil";
+salary="₹3 - ₹8 LPA";
+}
+else{
+career="Select valid details";
+courses="-";
+salary="-";
+}
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("result").innerHTML=
+"<h2>Career Recommendation</h2>" +
+"<p><b>Name:</b> "+name+"</p>" +
+"<p><b>Department:</b> "+dept+"</p>" +
+"<p><b>Subject:</b> "+subject+"</p>" +
+"<p><b>Skill:</b> "+skill+"</p><br>" +
+"<p><b>Recommended Career:</b> "+career+"</p>" +
+"<p><b>Recommended Courses:</b> "+courses+"</p>" +
+"<p><b>Expected Salary:</b> "+salary+"</p>";
+}
+</script>
+
+</body>
+</html>
+```
